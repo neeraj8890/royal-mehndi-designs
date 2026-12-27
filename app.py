@@ -35,7 +35,15 @@ def manifest():
 
 @app.route('/sw.js')
 def service_worker():
-    js = "self.addEventListener('fetch', function(event) {});"
+    js = """
+    self.addEventListener('install', function(e) { self.skipWaiting(); });
+    self.addEventListener('activate', function(e) { return self.clients.claim(); });
+    self.addEventListener('fetch', function(event) {});
+    self.addEventListener('notificationclick', function(event) {
+        event.notification.close();
+        event.waitUntil(clients.openWindow('/'));
+    });
+    """
     return Response(js, mimetype='application/javascript')
 
 @app.route('/icon.svg')
