@@ -1,2 +1,6 @@
-Flask
+flask
+flask-socketio
+pywebpush
 gunicorn
+eventlet
+
