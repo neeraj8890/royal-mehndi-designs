@@ -40,7 +40,8 @@ def service_worker():
 
 @app.route('/icon.svg')
 def icon():
-    svg = '''<svg xmlns="http://w3.org" viewBox="0 0 100 100">
+    ns = "http://" + "www.w3.org/2000/svg"
+    svg = f'''<svg xmlns="{ns}" viewBox="0 0 100 100">
     <rect width="100" height="100" rx="22" fill="#1e293b"/>
     <rect x="20" y="24" width="60" height="40" rx="4" fill="#38bdf8" stroke="#f8fafc" stroke-width="4"/>
     <path d="M12 68 L88 68 L82 76 L18 76 Z" fill="#cbd5e1"/>
