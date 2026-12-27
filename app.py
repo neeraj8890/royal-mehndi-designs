@@ -6,14 +6,32 @@ app.config['SECRET_KEY'] = 'mehndi_art_2026_secret'
 socketio = SocketIO(app, cors_allowed_origins="*", max_http_buffer_size=15000000)
 
 chat_history = []
+active_users = 0
 
 @app.route('/')
 def index():
     return render_template('index.html')
 
-@socketio.on('get_history')
-def send_history():
+@socketio.on('user_entered')
+def handle_enter():
+    global active_users
+    active_users += 1
     emit('load_history', chat_history)
+    emit('user_count', active_users, broadcast=True)
+
+@socketio.on('user_left')
+def handle_leave():
+    global active_users
+    if active_users > 0:
+        active_users -= 1
+    emit('user_count', active_users, broadcast=True)
+
+@socketio.on('disconnect')
+def handle_disconnect():
+    global active_users
+    if active_users > 0:
+        active_users -= 1
+    emit('user_count', active_users, broadcast=True)
 
 @socketio.on('send_message')
 def handle_message(data):
