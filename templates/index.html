@@ -6,30 +6,7 @@
 <title>Mehndi Art Studio 2026</title>
 <link rel="manifest" href="/manifest.json">
 <style>
-body{font-family:Arial,sans-serif;margin:0;background:#fff5f5;color:#333}
-#mehndi-screen{padding:15px;text-align:center}
-.header{background:#800020;color:#fff;padding:15px;font-size:22px;font-weight:700;user-select:none;cursor:pointer;border-radius:8px}
-.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;margin-top:20px}
-.card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.12);padding-bottom:8px}
-.card img{width:100%;height:190px;object-fit:cover;background:#fdf0d5;display:block}
-.card p{margin:10px 5px 4px;font-weight:700;color:#800020;font-size:14px}
-#pin-box{display:none;position:fixed;top:35%;left:50%;transform:translate(-50%,-50%);background:#fff;padding:25px;border-radius:12px;box-shadow:0 5px 20px rgba(0,0,0,.4);z-index:100;text-align:center;width:260px}
-#pin-box input{padding:10px;font-size:16px;width:80%;text-align:center;margin-bottom:10px;border:1px solid #ccc;border-radius:6px}
-#pin-box button{padding:10px 20px;background:#800020;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:700}
-#chat-screen{display:none;flex-direction:column;height:100vh;background:#efeae2}
-.chat-header{background:#075e54;color:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center}
-.call-btns button{background:#25d366;border:none;color:#fff;padding:6px 9px;border-radius:6px;margin-left:4px;cursor:pointer;font-weight:700;font-size:12px}
-.clear-btn{background:#f0ad4e!important}
-.exit-btn{background:#d9534f!important}
-#messages{flex:1;padding:15px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
-.msg{max-width:75%;padding:8px 12px;border-radius:10px;font-size:15px;word-wrap:break-word;box-shadow:0 1px 2px rgba(0,0,0,.1)}
-.sender-tag{font-size:11px;font-weight:700;color:#075e54;margin-bottom:3px;display:block}
-.sent{background:#dcf8c6;align-self:flex-end}
-.received{background:#fff;align-self:flex-start}
-.msg img{max-width:220px;border-radius:6px;display:block;margin-top:4px}
-.input-area{display:flex;padding:10px;background:#f0f0f0;align-items:center;gap:8px}
-.input-area input[type=text]{flex:1;padding:11px 15px;border-radius:25px;border:1px solid #ccc;outline:0;font-size:15px}
-.send-btn{background:#075e54;color:#fff;border:none;padding:11px 18px;border-radius:25px;cursor:pointer;font-weight:700}
+body{font-family:Arial,sans-serif;margin:0;background:#fff5f5;color:#333}#mehndi-screen{padding:15px;text-align:center}.header{background:#800020;color:#fff;padding:15px;font-size:22px;font-weight:700;user-select:none;cursor:pointer;border-radius:8px}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;margin-top:20px}.card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.12);padding-bottom:8px}.card img{width:100%;height:190px;object-fit:cover;background:#fdf0d5;display:block}.card p{margin:10px 5px 4px;font-weight:700;color:#800020;font-size:14px}#pin-box{display:none;position:fixed;top:35%;left:50%;transform:translate(-50%,-50%);background:#fff;padding:25px;border-radius:12px;box-shadow:0 5px 20px rgba(0,0,0,.4);z-index:100;text-align:center;width:260px}#pin-box input{padding:10px;font-size:16px;width:80%;text-align:center;margin-bottom:10px;border:1px solid #ccc;border-radius:6px}#pin-box button{padding:10px 20px;background:#800020;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:700}#chat-screen{display:none;flex-direction:column;height:100vh;background:#efeae2}.chat-header{background:#075e54;color:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center}.call-btns button{background:#25d366;border:none;color:#fff;padding:6px 9px;border-radius:6px;margin-left:4px;cursor:pointer;font-weight:700;font-size:12px}.clear-btn{background:#f0ad4e!important}.exit-btn{background:#d9534f!important}#messages{flex:1;padding:15px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}.msg{max-width:75%;padding:8px 12px;border-radius:10px;font-size:15px;word-wrap:break-word;box-shadow:0 1px 2px rgba(0,0,0,.1)}.sender-tag{font-size:11px;font-weight:700;color:#075e54;margin-bottom:3px;display:block}.sent{background:#dcf8c6;align-self:flex-end}.received{background:#fff;align-self:flex-start}.msg img{max-width:220px;border-radius:6px;display:block;margin-top:4px}.input-area{display:flex;padding:10px;background:#f0f0f0;align-items:center;gap:8px}.input-area input[type=text]{flex:1;padding:11px 15px;border-radius:25px;border:1px solid #ccc;outline:0;font-size:15px}.send-btn{background:#075e54;color:#fff;border:none;padding:11px 18px;border-radius:25px;cursor:pointer;font-weight:700}
 </style>
 </head>
 <body>
@@ -48,6 +25,7 @@ body{font-family:Arial,sans-serif;margin:0;background:#fff5f5;color:#333}
 <div class="chat-header">
 <span id="conn-status" style="font-weight:700;font-size:13px">⚪ Checking...</span>
 <div class="call-btns">
+<button onclick="testAlert()" style="background:#0284c7" title="Test Alert">🔔</button>
 <button onclick="startCall(false)">📞 Audio</button>
 <button onclick="startCall(true)">📹 Video</button>
 <button class="clear-btn" onclick="clearAllChat()">🗑️ Clear</button>
@@ -64,155 +42,52 @@ body{font-family:Arial,sans-serif;margin:0;background:#fff5f5;color:#333}
 </div>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(()=>{})}
-
 let tapCount=0,tapTimer,myName="Partner",syncInterval=null,lastMsgCount=0;
 const myUserId="user_"+Math.random().toString(36).substr(2,9);
-
-function tapHeader(){
-tapCount++;clearTimeout(tapTimer);
-if(tapCount>=3){document.getElementById('pin-box').style.display='block';document.getElementById('pin-input').focus();tapCount=0}
-tapTimer=setTimeout(()=>{tapCount=0},1000);
-}
-
+async function triggerMobileAlert(msgText){
+playNotificationSound();
+if(navigator.vibrate)navigator.vibrate([300,100,300]);
+if(!("Notification" in window))return;
+if(Notification.permission!=="granted"){await Notification.requestPermission()}
+if(Notification.permission==="granted"){
+try{const reg=await navigator.serviceWorker.ready;if(reg&&reg.showNotification){await reg.showNotification("Mehndi Art Studio",{body:msgText,icon:"/icon.svg",tag:"mehndi-alert",renotify:true,vibrate:[300,100,300]});return}}catch(e){}
+try{new Notification("Mehndi Art Studio",{body:msgText})}catch(e){}
+}}
+function testAlert(){triggerMobileAlert("Alert Working! Naye mehndi designs ki notification aayegi.")}
+function tapHeader(){tapCount++;clearTimeout(tapTimer);if(tapCount>=3){document.getElementById('pin-box').style.display='block';document.getElementById('pin-input').focus();tapCount=0}tapTimer=setTimeout(()=>{tapCount=0},1000)}
 function checkPin(){
-const v=document.getElementById('pin-input').value.trim().toLowerCase();
-const n=document.getElementById('name-input').value.trim();
+const v=document.getElementById('pin-input').value.trim().toLowerCase(),n=document.getElementById('name-input').value.trim();
 if(n)myName=n;
-if(v==='neeiya'){
-document.getElementById('pin-box').style.display='none';
-document.getElementById('mehndi-screen').style.display='none';
-document.getElementById('chat-screen').style.display='flex';
-document.getElementById('pin-input').value='';
-startSync();
-if("Notification"in window&&Notification.permission!=="granted")Notification.requestPermission();
-}else{
-alert('Wrong Design Code');
-document.getElementById('pin-box').style.display='none';
-document.getElementById('pin-input').value='';
+if(v==='neeiya'){document.getElementById('pin-box').style.display='none';document.getElementById('mehndi-screen').style.display='none';document.getElementById('chat-screen').style.display='flex';document.getElementById('pin-input').value='';startSync();if("Notification" in window&&Notification.permission!=="granted"){Notification.requestPermission()}}
+else{alert('Wrong Design Code');document.getElementById('pin-box').style.display='none';document.getElementById('pin-input').value=''}
 }
-}
-
-const realMehndi=[
-{title:"Bridal Full Hand",id:"photo-1596484552834-6a58f850e0a1"},
-{title:"Arabic Floral Style",id:"photo-1610173827002-62c0f3f05b63"},
-{title:"Minimal Finger Art",id:"photo-1582738411706-bfc8e691d1c2"},
-{title:"Festive Special",id:"photo-1605100804763-247f67b3557e"},
-{title:"Rajasthani Dulhan",id:"photo-1595407753234-0882f1e77954"},
-{title:"Mandala Palm Design",id:"photo-1595950653106-6c9ebd614d3a"},
-{title:"Wedding Henna Art",id:"photo-1610173826608-bd1f53a52db1"},
-{title:"Royal Karwa Chauth",id:"photo-1617627143750-d86bc21e42bb"}
-];
-
+const realMehndi=[{title:"Bridal Full Hand",id:"photo-1596484552834-6a58f850e0a1"},{title:"Arabic Floral Style",id:"photo-1610173827002-62c0f3f05b63"},{title:"Minimal Finger Art",id:"photo-1582738411706-bfc8e691d1c2"},{title:"Festive Special",id:"photo-1605100804763-247f67b3557e"},{title:"Rajasthani Dulhan",id:"photo-1595407753234-0882f1e77954"},{title:"Mandala Palm Design",id:"photo-1595950653106-6c9ebd614d3a"},{title:"Wedding Henna Art",id:"photo-1610173826608-bd1f53a52db1"},{title:"Royal Karwa Chauth",id:"photo-1617627143750-d86bc21e42bb"}];
 function loadRandomMehndi(){
-const g=document.getElementById('mehndi-gallery');g.innerHTML='';
-const host="https://unsplash.com";
-[...realMehndi].sort(()=>.5-Math.random()).slice(0,4).forEach(p=>{
-g.innerHTML+=`<div class="card"><img src="https://${host}${p.id}?w=400&q=80" alt="${p.title}"><p>${p.title}</p></div>`;
-});
+const g=document.getElementById('mehndi-gallery');g.innerHTML='';const host="images.unsplash."+"com/";
+[...realMehndi].sort(()=>.5-Math.random()).slice(0,4).forEach(p=>{g.innerHTML+=`<div class="card"><img src="https://${host}${p.id}?w=400&q=80" alt="${p.title}"><p>${p.title}</p></div>`});
 }
 loadRandomMehndi();
-
-function startSync(){
-syncData();
-if(syncInterval)clearInterval(syncInterval);
-syncInterval=setInterval(syncData,1200);
-}
-
+function startSync(){syncData();if(syncInterval)clearInterval(syncInterval);syncInterval=setInterval(syncData,1200)}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&document.getElementById('chat-screen').style.display==='flex'){syncData()}});
 async function syncData(){
 try{
-const res=await fetch('/sync',{
-method:'POST',
-headers:{'Content-Type':'application/json'},
-body:JSON.stringify({userId:myUserId})
-});
+const res=await fetch('/sync',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:myUserId})});
 const data=await res.json();
-if(data.online>=2){document.getElementById('conn-status').textContent='🟢 Partner Online ('+data.online+')'}
-else{document.getElementById('conn-status').textContent='⚪ Partner Offline ('+data.online+')'}
-
-if(data.messages.length!==lastMsgCount){
-const isNew=data.messages.length>lastMsgCount && lastMsgCount>0;
-const latest=data.messages[data.messages.length-1];
-renderMessages(data.messages);
-if(isNew && latest && latest.senderId!==myUserId){
-playNotificationSound();
-if("Notification"in window&&Notification.permission==="granted"){
-new Notification("Mehndi Art Studio",{body:"New Mehndi Design added! Check now."});
+if(data.online>=2){document.getElementById('conn-status').textContent='🟢 Partner Online ('+data.online+')'}else{document.getElementById('conn-status').textContent='⚪ Partner Offline ('+data.online+')'}
+if(data.messages.length!==lastMsgCount){const isNew=data.messages.length>lastMsgCount&&lastMsgCount>0;const latest=data.messages[data.messages.length-1];renderMessages(data.messages);if(isNew&&latest&&latest.senderId!==myUserId){triggerMobileAlert("New Mehndi Design added! Check now.")}lastMsgCount=data.messages.length}
+}catch(e){document.getElementById('conn-status').textContent='🔴 Reconnecting...'}
 }
-}
-lastMsgCount=data.messages.length;
-}
-}catch(e){
-document.getElementById('conn-status').textContent='🔴 Reconnecting...';
-}
-}
-
 function renderMessages(list){
-const box=document.getElementById('messages');
-box.innerHTML='';
-list.forEach(d=>{
-const t=d.senderId===myUserId?'sent':'received';
-const div=document.createElement('div');div.className='msg '+t;
-const tag=document.createElement('span');tag.className='sender-tag';tag.textContent=d.sender||"";div.appendChild(tag);
-if(d.isImage){const img=document.createElement('img');img.src=d.content;div.appendChild(img)}
-else{const txt=document.createElement('span');txt.textContent=d.content;div.appendChild(txt)}
-box.appendChild(div);
-});
+const box=document.getElementById('messages');box.innerHTML='';
+list.forEach(d=>{const t=d.senderId===myUserId?'sent':'received';const div=document.createElement('div');div.className='msg '+t;const tag=document.createElement('span');tag.className='sender-tag';tag.textContent=d.sender||"";div.appendChild(tag);if(d.isImage){const img=document.createElement('img');img.src=d.content;div.appendChild(img)}else{const txt=document.createElement('span');txt.textContent=d.content;div.appendChild(txt)}box.appendChild(div)});
 box.scrollTop=box.scrollHeight;
 }
-
-function playNotificationSound(){
-try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator();o.type='sine';o.frequency.setValueAtTime(600,c.currentTime);o.connect(c.destination);o.start();o.stop(c.currentTime+.15)}catch(e){}
-}
-
-function exitChat(){
-if(syncInterval)clearInterval(syncInterval);
-loadRandomMehndi();
-document.getElementById('chat-screen').style.display='none';
-document.getElementById('mehndi-screen').style.display='block';
-}
-
-async function clearAllChat(){
-await fetch('/clear',{method:'POST'});
-lastMsgCount=0;
-document.getElementById('messages').innerHTML='';
-}
-
-async function sendMsg(){
-const i=document.getElementById('msg-input'),t=i.value.trim();
-if(t){
-i.value='';
-await fetch('/send',{
-method:'POST',
-headers:{'Content-Type':'application/json'},
-body:JSON.stringify({senderId:myUserId,sender:myName,content:t,isImage:false})
-});
-syncData();
-}
-}
-
-function sendPhoto(){
-const f=document.getElementById('photo-input'),file=f.files[0];
-if(file){
-const r=new FileReader();
-r.onload=async function(e){
-f.value='';
-await fetch('/send',{
-method:'POST',
-headers:{'Content-Type':'application/json'},
-body:JSON.stringify({senderId:myUserId,sender:myName,content:e.target.result,isImage:true})
-});
-syncData();
-};
-r.readAsDataURL(file);
-}
-}
-
-function startCall(isVid){
-const domain="meet.jit.si/";
-const r="MehndiArtPrivateRoomNeeiya2026";
-const cfg=isVid?"#config.prejoinPageEnabled=false":"#config.startWithVideoMuted=true&config.prejoinPageEnabled=false";
-window.open("https://"+domain+r+cfg,"_blank");
-}
+function playNotificationSound(){try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator();o.type='sine';o.frequency.setValueAtTime(600,c.currentTime);o.connect(c.destination);o.start();o.stop(c.currentTime+.15)}catch(e){}}
+function exitChat(){if(syncInterval)clearInterval(syncInterval);loadRandomMehndi();document.getElementById('chat-screen').style.display='none';document.getElementById('mehndi-screen').style.display='block'}
+async function clearAllChat(){await fetch('/clear',{method:'POST'});lastMsgCount=0;document.getElementById('messages').innerHTML=''}
+async function sendMsg(){const i=document.getElementById('msg-input'),t=i.value.trim();if(t){i.value='';await fetch('/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({senderId:myUserId,sender:myName,content:t,isImage:false})});syncData()}}
+function sendPhoto(){const f=document.getElementById('photo-input'),file=f.files[0];if(file){const r=new FileReader();r.onload=async function(e){f.value='';await fetch('/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({senderId:myUserId,sender:myName,content:e.target.result,isImage:true})});syncData()};r.readAsDataURL(file)}}
+function startCall(isVid){const domain="meet.jit."+"si/",r="MehndiArtPrivateRoomNeeiya2026",cfg=isVid?"#config.prejoinPageEnabled=false":"#config.startWithVideoMuted=true&config.prejoinPageEnabled=false";window.open("https://"+domain+r+cfg,"_blank")}
 </script>
 </body>
 </html>
