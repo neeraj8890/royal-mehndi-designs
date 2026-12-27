@@ -1,49 +1,44 @@
-from flask import Flask, render_template
-from flask_socketio import SocketIO, emit
+from flask import Flask, render_template, request, jsonify
+import time
 
 app = Flask(__name__)
-app.config['SECRET_KEY'] = 'mehndi_art_2026_secret'
-socketio = SocketIO(app, cors_allowed_origins="*", max_http_buffer_size=15000000)
 
-chat_history = []
-active_users = 0
+messages = []
+active_users = {}
 
 @app.route('/')
 def index():
     return render_template('index.html')
 
-@socketio.on('user_entered')
-def handle_enter():
-    global active_users
-    active_users += 1
-    emit('load_history', chat_history)
-    emit('user_count', active_users, broadcast=True)
+@app.route('/sync', methods=['POST'])
+def sync():
+    data = request.json or {}
+    user_id = data.get('userId')
+    if user_id:
+        active_users[user_id] = time.time()
+    
+    # Jo 5 second se zyada inactive hain unhe hata dein
+    now = time.time()
+    online_count = sum(1 for t in active_users.values() if now - t < 5)
+    
+    return jsonify({
+        'messages': messages,
+        'online': online_count
+    })
 
-@socketio.on('user_left')
-def handle_leave():
-    global active_users
-    if active_users > 0:
-        active_users -= 1
-    emit('user_count', active_users, broadcast=True)
+@app.route('/send', methods=['POST'])
+def send():
+    data = request.json
+    if data:
+        messages.append(data)
+        if len(messages) > 50:
+            messages.pop(0)
+    return jsonify({'status': 'ok'})
 
-@socketio.on('disconnect')
-def handle_disconnect():
-    global active_users
-    if active_users > 0:
-        active_users -= 1
-    emit('user_count', active_users, broadcast=True)
-
-@socketio.on('send_message')
-def handle_message(data):
-    chat_history.append(data)
-    if len(chat_history) > 50:
-        chat_history.pop(0)
-    emit('receive_message', data, broadcast=True, include_self=False)
-
-@socketio.on('clear_chat')
-def handle_clear():
-    chat_history.clear()
-    emit('chat_cleared', broadcast=True)
+@app.route('/clear', methods=['POST'])
+def clear():
+    messages.clear()
+    return jsonify({'status': 'cleared'})
 
 if __name__ == '__main__':
-    socketio.run(app, debug=True)
+    app.run(debug=True)
